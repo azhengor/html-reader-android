@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.kebiao.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.kebiao.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        // 仓库地址写进 BuildConfig，「关于」对话框会显示它，
+        // 让任何拿到 APK 的人都能一眼找到源码出处。
+        buildConfigField "String", "GITHUB_OWNER", "\"${project.findProperty('githubOwner') ?: 'your-username'}\""
+        buildConfigField "String", "GITHUB_REPO", "\"${project.findProperty('githubRepo') ?: 'html-reader-android'}\""
+    }
+
+    // BuildConfig 里要放 GITHUB_OWNER / GITHUB_REPO，需显式开启
+    buildFeatures {
+        buildConfig true
+    }
+
+    // 字体资源不压缩：保证 assets 内字体能被 WebView 直接读取
+    androidResources {
+        noCompress 'woff2', 'woff', 'ttf'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // 正式发布时改为自己的签名配置；此处沿用 debug 签名以便直接安装体验
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // androidx.webkit 提供 WebViewAssetLoader，是官方推荐的本地内容映射方案。
+    // 相比自己写 shouldInterceptRequest 的好处：
+    //   1) 走保留域名 appassets.androidplatform.net，不会发真实 DNS 请求
+    //   2) 官方保证主文档与子资源都被正确拦截
+    implementation 'androidx.webkit:webkit:1.11.0'
+}

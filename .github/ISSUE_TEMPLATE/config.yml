@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 使用问题
+    url: https://github.com/<owner>/html-reader-android/discussions
+    about: 使用方法、适配问题等，直接在 Discussions 里问比开 Issue 更快

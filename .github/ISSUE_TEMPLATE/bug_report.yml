@@ -1,0 +1,65 @@
+name: 🐛 Bug 反馈
+description: 报告一个 App 的问题
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 描述你看到的现象
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 App
+        2. 点「打开文件夹」，选择 xxx 文件夹
+        3. 点击首页的「第一章」
+        4. 出现黑屏
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 设备型号
+      placeholder: 小米 13
+    validations:
+      required: true
+
+  - type: input
+    id: android-version
+    attributes:
+      label: Android 版本
+      placeholder: Android 14
+    validations:
+      required: true
+
+  - type: input
+    id: webview-version
+    attributes:
+      label: WebView 版本
+      description: 浏览器地址栏输入 chrome://version 即可看到
+      placeholder: 120.0.6099.144
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      description: 执行 `adb logcat -s HtmlReader` 复现后，把输出贴在这里
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: other
+    attributes:
+      label: 其他信息
+      placeholder: 截图、录屏、临时解决方案等
+    validations:
+      required: false
