@@ -3,7 +3,11 @@
 
 # Windows 批处理必须是 CRLF，否则 cmd.exe 解析会错行
 *.bat text eol=crlf
-gradlew text eol=crlf
+
+# gradlew 是 shell 脚本：shebang 行必须以 LF 结尾。
+# 若用 CRLF，Linux 上会报 "/bin/sh^M: bad interpreter: No such file or directory"。
+# Windows 上的 Git Bash / cmd 都能正常执行 LF 版本。
+gradlew text eol=lf
 
 # Gradle Wrapper 是二进制
 gradle/wrapper/gradle-wrapper.jar binary
