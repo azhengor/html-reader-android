@@ -15,7 +15,8 @@ android {
 
         // 仓库地址写进 BuildConfig，「关于」对话框会显示它，
         // 让任何拿到 APK 的人都能一眼找到源码出处。
-        buildConfigField "String", "GITHUB_OWNER", "\"${project.findProperty('githubOwner') ?: 'your-username'}\""
+        // 换到自己名下 fork 时，用 -PgithubOwner=<你的用户名> 覆盖即可。
+        buildConfigField "String", "GITHUB_OWNER", "\"${project.findProperty('githubOwner') ?: 'azhengor'}\""
         buildConfigField "String", "GITHUB_REPO", "\"${project.findProperty('githubRepo') ?: 'html-reader-android'}\""
     }
 
