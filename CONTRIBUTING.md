@@ -43,7 +43,7 @@
 | Gradle | 8.4（用仓库自带的 `./gradlew`） |
 
 ```bash
-git clone https://github.com/<owner>/html-reader-android.git
+git clone https://github.com/azhengor/html-reader-android.git
 cd html-reader-android
 ./gradlew assembleDebug
 ```

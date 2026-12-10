@@ -57,7 +57,7 @@
 ### 从源码构建
 
 ```bash
-git clone https://github.com/<owner>/html-reader-android.git
+git clone https://github.com/azhengor/html-reader-android.git
 cd html-reader-android
 
 # 用 Android Studio 直接打开，等待 Gradle 同步后即可运行
